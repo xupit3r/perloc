@@ -1,12 +1,23 @@
 const world = 'world';
 
-type position = {
+type coordinate = {
   x: number,
   y: number
 }
 
+type position = {
+  height: number,
+  width: number,
+  corners: {
+    topLeft: coordinate,
+    topRight: coordinate,
+    bottomLeft: coordinate,
+    bottomRight: coordinate
+  }
+}
+
 type node = {
-  dom: object,
+  dom: any,
   position: position
 }
 
@@ -14,9 +25,29 @@ type node = {
 // as provided by the application of the style rules
 // for the page.
 const perceivedPosition = function (node: node): position {
+  const box = node.dom.getBoundingClientRect();
+  // available: left, top, right, bottom, x, y, width
   return {
-    x: 0,
-    y: 0
+    height: box.x,
+    width: box.y,
+    corners: {
+      topLeft: { 
+        x: 0,
+        y: 0
+      },
+      topRight: { 
+        x: 0,
+        y: 0
+      },
+      bottomLeft: { 
+        x: 0,
+        y: 0
+      },
+      bottomRight: { 
+        x: 0,
+        y: 0
+      }
+    }
   }
 }
 
@@ -35,8 +66,6 @@ const perceivedPosition = function (node: node): position {
 export function perloc(me: node, others: node[]): node[] {
   return [{
     dom: {},
-    position: {
-    x: 0,
-    y: 0
-  }}];
+    position: perceivedPosition(me)
+  }];
 }
